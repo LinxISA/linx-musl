@@ -84,9 +84,6 @@ LDSO_PATHNAME = $(syslibdir)/ld-musl-$(ARCH)$(SUBARCH).so.1
 
 -include config.mak
 
-ifeq ($(ARCH),linx64v5)
-CFLAGS_ALL += -mlinx-runtime-intra-abi
-endif
 -include $(srcdir)/arch/$(ARCH)/arch.mak
 
 ifeq ($(ENABLE_BACKTRACE),yes)
