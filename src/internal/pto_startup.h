@@ -2,7 +2,7 @@
 #define PTO_STARTUP_H
 
 /* Bootstrap failures cannot call abort(): libc may not be initialized. The
- * platform owns the resulting unrecoverable group fault and quiescence. */
+ * platform owns the resulting unrecoverable startup fault. */
 static inline __attribute__((noreturn)) void __pto_startup_fault(void)
 {
 	__asm__ volatile("BSTART.SYS FALL\nEBREAK 0\nBSTOP\n" ::: "memory");
